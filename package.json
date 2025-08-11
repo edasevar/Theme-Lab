@@ -1,0 +1,72 @@
+{
+	"name": "theme-lab",
+	"displayName": "Theme Lab",
+	"description": "Design, preview, and export VS Code themes with live preview and token/semantic editing.",
+	"version": "1.1.0",
+	"publisher": "edasevar",
+	"engines": {
+		"vscode": "^1.103.0"
+	},
+	"categories": [
+		"Themes",
+		"Other"
+	],
+	"icon": "assets/icon.png",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/edasevar/theme-lab.git"
+	},
+	"activationEvents": [],
+	"contributes": {
+		"commands": [
+			{
+				"command": "theme-lab.open",
+				"title": "Theme Lab: Open"
+			},
+			{
+				"command": "theme-lab.importVsix",
+				"title": "Theme Lab: Import VSIX"
+			},
+			{
+				"command": "theme-lab.importJson",
+				"title": "Theme Lab: Import Theme JSON"
+			},
+			{
+				"command": "theme-lab.startBlank",
+				"title": "Theme Lab: Start Blank Theme"
+			},
+			{
+				"command": "theme-lab.useCurrent",
+				"title": "Theme Lab: Use Current Theme"
+			}
+		],
+		"configuration": {
+			"title": "Theme Lab",
+			"properties": {
+				"theme-lab.preview.applyToWorkspace": {
+					"type": "boolean",
+					"default": true,
+					"description": "Apply live preview to workspace settings; if false, apply to user settings."
+				}
+			}
+		}
+	},
+	"main": "./out/src/extension.js",
+	"scripts": {
+		"compile": "tsc -p .",
+		"watch": "tsc -w -p .",
+		"build": "npm run compile",
+		"package": "vsce package"
+	},
+	"devDependencies": {
+		"@types/node": "^24.2.1",
+		"@types/vscode": "^1.102.0",
+		"typescript": "^5.9.2"
+	},
+	"dependencies": {
+		"@vscode/vsce": "^3.6.0",
+		"jsonc-parser": "^3.3.1",
+		"jszip": "^3.10.1"
+	}
+}

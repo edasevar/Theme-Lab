@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    img-src data: {{cspSource}};
+    style-src 'unsafe-inline' {{cspSource}};
+    script-src 'nonce-abc' {{cspSource}};
+    font-src data:;
+  " />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link href="{{styles}}" rel="stylesheet" />
+	<link href="{{previewCss}}" rel="stylesheet" />
+	<title>Theme Lab</title>
+</head>
+
+<body>
+	<header class="toolbar">
+		<div class="brand">Theme Lab</div>
+		<div class="spacer"></div>
+		<div class="start">
+			<button data-start="current">Use Current</button>
+			<button data-start="blank">Blank</button>
+			<button data-start="import-json">Import JSON</button>
+			<button data-start="import-vsix">Import VSIX</button>
+		</div>
+		<div class="export">
+			<button data-export="json">Export JSON</button>
+			<button data-export="css">Export CSS</button>
+			<button data-export="vsix">Export VSIX</button>
+		</div>
+	</header>
+
+	<main class="split">
+		<section class="left">
+			<div class="tabs">
+				<button class="tab active" data-tab="colors">Colors</button>
+				<button class="tab" data-tab="tokens">Tokens</button>
+				<button class="tab" data-tab="semantics">Semantic</button>
+			</div>
+
+			<div class="pane active" id="pane-colors">
+				<label>Category</label>
+				<labellabel for="color-category">Color Category</label>
+				<select id="color-category" title="Select a color category"></select>
+				<label>Key</label>
+				<ul id="color-key-list" class="list"></ul>
+
+				<div class="color-row">
+					<label for="color-picker">Pick a color</label>
+					<input id="color-picker" type="color" title="Pick a color" />
+					<div class="alpha-row">
+						<span>Alpha</span>
+						<input id="alpha" type="range" min="0" max="255" value="255" title="Adjust alpha value" />
+						<input id="alpha-num" type="number" min="0" max="255" value="255"
+							title="Enter alpha value (0-255)" placeholder="Alpha value" />
+					</div>
+				</div>
+
+				<input id="color-hex" type="text" placeholder="#RRGGBB or #RRGGBBAA" />
+				<div class="actions">
+					<button id="apply-color">Apply</button>
+					<button id="nav-color">Locate in Preview</button>
+				</div>
+				<div class="desc" id="color-desc"></div>
+			</div>
+
+			<div class="pane" id="pane-tokens">
+				<label>Token Rules</label>
+				<ul id="token-list" class="list"></ul>
+				<label>Scope (comma or array)</label>
+				<input id="token-scope" type="text" placeholder="e.g., scope1, scope2" />
+				<label>Foreground</label>
+				<input id="token-hex" type="text" placeholder="#RRGGBB[AA]" />
+				<div class="fontstyle">
+					<label><input type="checkbox" value="bold"> bold</label>
+					<label><input type="checkbox" value="italic"> italic</label>
+					<label><input type="checkbox" value="underline"> underline</label>
+					<label><input type="checkbox" value="strikethrough"> strikethrough</label>
+				</div>
+				<div class="actions">
+					<button id="apply-token">Apply</button>
+					<button id="nav-token">Locate in Preview</button>
+					<button id="add-token">Add New Rule</button>
+				</div>
+				<div class="desc" id="token-desc"></div>
+			</div>
+
+			<div class="pane" id="pane-semantics">
+				<label>Semantic Tokens</label>
+				<ul id="sem-list" class="list"></ul>
+				<label>Foreground</label>
+				<input id="sem-hex" type="text" placeholder="#RRGGBB[AA]" />
+				<div class="fontstyle" id="sem-fontstyle">
+					<label><input type="checkbox" value="bold"> bold</label>
+					<label><input type="checkbox" value="italic"> italic</label>
+					<label><input type="checkbox" value="underline"> underline</label>
+					<label><input type="checkbox" value="strikethrough"> strikethrough</label>
+				</div>
+				<div class="actions">
+					<button id="apply-sem">Apply</button>
+					<button id="nav-sem">Locate in Preview</button>
+				</div>
+				<div class="desc" id="sem-desc"></div>
+			</div>
+		</section>
+
+		<section class="right">
+			<div class="titlebar" data-preview-target="titleBar.activeBackground">Title Bar</div>
+			<div class="workbench">
+				<aside class="sidebar" data-preview-target="sideBar.background">
+					<div class="section">EXPLORER</div>
+					<div class="item">src</div>
+					<div class="item">media</div>
+					<div class="item">assets</div>
+				</aside>
+				<section class="editor" data-preview-target="editor.background">
+					<div class="editor-tabs">
+						<div class="tab active">index.ts</div>
+						<div class="tab">utils.ts</div>
+						<div class="tab">styles.css</div>
+					</div>
+					<div class="editor-frame">
+						<div class="gutter" aria-hidden="true">
+							<div>1</div>
+							<div>2</div>
+							<div class="line-hl">3</div>
+							<div>4</div>
+							<div>5</div>
+						</div>
+						<pre class="code" id="code-example" data-preview-target="editor.foreground"><span class="tm keyword">export</span> <span class="tm keyword">const</span> <span class="tm variable">name</span> <span class="tm operator">=</span> <span class="tm string">"Theme Lab"</span>;
+					function greet(msg: string) {
+						<span class="tm keyword">return</span> <span class="tm string">`hello, ${msg}`</span>;
+					}</pre>
+						<div class="cursor" data-preview-target="editorCursor.foreground">|</div>
+				</section>
+			</div>
+			<div class="panel" data-preview-target="panel.background">
+				<div class="panel-title">Problems</div>
+				<div class="problems">
+					<div class="problem error">[E] Cannot find name 'msg'</div>
+					<div class="problem warn">[W] Unused variable 'x'</div>
+				</div>
+			</div>
+			<div class="terminal" data-preview-target="terminal.background">
+				<div class="terminal-title">TERMINAL</div>
+				<pre>$ <span class="tm keyword">npm</span> <span class="tm variable">run</span> build
+					✔ build <span class="tm string">done</span> in <span class="tm number">423ms</span></pre>
+			</div>
+			<div class="notification" data-preview-target="notifications.background">
+				<div class="note-title">Build finished</div>
+				<div class="note-body">No issues found.</div>
+			</div>
+			<div class="statusbar" data-preview-target="statusBar.background">STATUS: Ready</div>
+		</section>
+	</main>
+
+	<!-- Template embedded as JSON (no fetch) -->
+	<script nonce="abc" id="themelab-template" type="application/json">
+    {{templateInline}}
+  </script>
+	<script nonce="abc">
+		const vscode = acquireVsCodeApi();
+	</script>
+	<script nonce="abc" src="{{script}}"></script>
+</body>
+
+</html>
